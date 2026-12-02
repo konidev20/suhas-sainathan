@@ -96,3 +96,9 @@
   .post-header h1{font-size:32px}
   .post-body{font-size:16.5px}
 }
+.post-body table{width:100%;border-collapse:collapse;margin:0 0 1.5em;font-size:15.5px;border:3px solid var(--line);border-radius:var(--r);overflow:hidden;display:table}
+.post-body th,.post-body td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--hair)}
+.post-body th{background:var(--surface-2);font-weight:800;color:var(--text);border-bottom:2px solid var(--line)}
+.post-body tr:last-child td{border-bottom:0}
+.post-body pre{background:var(--ink);color:#E2E8F0;border:3px solid var(--line);border-radius:var(--r);padding:16px 18px;overflow-x:auto;margin:0 0 1.5em;font-size:13.5px;line-height:1.6}
+.post-body pre code{background:none;border:0;padding:0;font-size:inherit;color:inherit}
