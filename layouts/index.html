@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B0F14">
+  <meta name="theme-color" content="#68D391">
   <meta name="description" content="{{ site.Params.description }}">
   <meta property="og:title" content="{{ site.Data.profile.name }} — {{ site.Data.profile.role }}">
   <meta property="og:description" content="{{ site.Params.description }}">
@@ -32,24 +32,13 @@
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="container">
-      <div class="hero-grid">
-        <div>
-          <div class="status"><span class="dot" aria-hidden="true"></span>{{ $p.location }} · Security architecture</div>
-          <h1 id="hero-title">{{ $p.name }}</h1>
-          <p class="hero-role">{{ $p.role }} at {{ $p.company }}.</p>
-          <p>{{ $p.intro }}</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#expertise">Explore my work →</a>
-            <a class="btn btn-secondary" href="{{ $linkedin.url }}">LinkedIn ↗</a>
-            <a class="btn btn-secondary" href="{{ $github.url }}">GitHub ↗</a>
-          </div>
-        </div>
-        <div class="hero-card">
-          <div class="portrait">
-            <img src="{{ "images/suhas-sainathan.jpg" | relURL }}" width="400" height="450" alt="Portrait of {{ $p.name }}">
-          </div>
-          <div class="sig" aria-hidden="true">{{ $p.tagline }}</div>
-        </div>
+      <div class="avatar"><img src="{{ "images/suhas-sainathan.jpg" | relURL }}" width="400" height="450" alt="Portrait of {{ $p.name }}"></div>
+      <h1 id="hero-title">Hey, I'm <span class="hl">{{ $p.name }}.</span> I'm a {{ $p.role }} at {{ $p.company }}.</h1>
+      <p class="lede">{{ $p.intro }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#featured">See my work ↓</a>
+        <a class="btn btn-secondary" href="{{ $linkedin.url }}">LinkedIn ↗</a>
+        <a class="btn btn-secondary" href="{{ $github.url }}">GitHub ↗</a>
       </div>
       <div class="metrics">
         {{ range $p.metrics }}<div class="metric"><b>{{ .value }}</b><span>{{ .label }}</span></div>{{ end }}
@@ -57,19 +46,61 @@
     </div>
   </section>
 
+  {{ $latest := index $posts 0 }}
+  {{ $ws := site.Data.watches.stats }}
+  <section id="featured" class="section band" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="section-head center"><h2 id="featured-title">Featured Work</h2></div>
+      <div class="featured">
+        <a class="feature green" href="{{ "/blog/" | relURL }}">
+          <div class="feature-shot" aria-hidden="true">
+            <div class="shot-post">
+              <div class="chips"><span>{{ $latest.Params.severity }}</span><span>{{ $latest.Params.category }}</span></div>
+              <b>{{ $latest.Title }}</b>
+              <i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="feature-body"><h3>Threat Intel Weekly</h3><p>{{ len $posts }} analyst write-ups for defenders</p></div>
+        </a>
+        {{ with $cti }}
+        <a class="feature purple" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+          <div class="feature-shot" aria-hidden="true">
+            <div class="shot-term">
+              <span class="t-dim">$ cti-watch --latest</span><br>
+              <span class="t-hot">[CRIT]</span> botnet C2 cluster active<br>
+              <span class="t-warn">[HIGH]</span> L7 flood campaign · finance<br>
+              <span class="t-warn">[HIGH]</span> new booter infra observed<br>
+              [MED] &nbsp;CVE exploitation uptick<br>
+              <span class="t-dim">› feed refreshed · workers.dev</span>
+            </div>
+          </div>
+          <div class="feature-body"><h3>CTI Watch</h3><p>Live threat-intelligence feed on Cloudflare Workers</p></div>
+        </a>
+        {{ end }}
+        <a class="feature blue" href="{{ "/watches/" | relURL }}">
+          <div class="feature-shot"><img src="{{ "images/watches/hmt-gandaberunda.jpg" | relURL }}" alt="" loading="lazy" width="1000" height="1000"></div>
+          <div class="feature-body"><h3>The Wrist Archive</h3><p>{{ (index $ws 0).value }} watches across {{ (index $ws 1).value }} brands</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section id="expertise" class="section" aria-labelledby="expertise-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">01 / Expertise</p>
-        <div>
-          <h2 id="expertise-title">Deep technical range. Practical operating judgment.</h2>
-          <p>{{ $p.about }}</p>
-        </div>
+        <h2 id="expertise-title">What I Do</h2>
+        <p>{{ $p.about }}</p>
       </div>
-      <div class="cap-grid">
+      {{ $icons := slice
+        `<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>`
+        `<svg viewBox="0 0 24 24"><path d="M3 8c3 0 3-3 6-3s3 3 6 3 3-3 6-3"/><path d="M3 14c3 0 3-3 6-3s3 3 6 3 3-3 6-3"/><path d="M3 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3"/></svg>`
+        `<svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .7-7.9A6 6 0 0 0 6.2 9.3 4.4 4.4 0 0 0 7 18z"/></svg>`
+        `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>` }}
+      {{ $colors := slice "" "purple" "blue" "yellow" }}
+      <div class="card-grid two">
         {{ range $i, $c := $p.capabilities }}
-        <article class="cap">
-          <span class="cap-num">0{{ add $i 1 }}</span>
+        <article class="card lift">
+          <span class="icon {{ index $colors $i }}" aria-hidden="true">{{ index $icons $i | safeHTML }}</span>
           <h3>{{ $c.title }}</h3>
           <p>{{ $c.text }}</p>
           <div class="tags">{{ range $c.tags }}<span class="tag">{{ . }}</span>{{ end }}</div>
@@ -79,135 +110,95 @@
     </div>
   </section>
 
-  <section id="work" class="section" aria-labelledby="work-title">
+  <section id="writing" class="section band" aria-labelledby="writing-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">02 / Selected work</p>
-        <div>
-          <h2 id="work-title">Analysis and research, in public.</h2>
-          <p>A weekly threat write-up for defenders, alongside peer-reviewed research on forensics and internet routing.</p>
-        </div>
+        <h2 id="writing-title">Writing</h2>
+        <p>Threat Intel Weekly: one write-up a week on the DDoS, ransomware or application-security story that mattered most.</p>
       </div>
-      <div class="featured">
-        {{ with index $posts 0 }}
-        <article class="feature-main">
-          <div>
-            <div class="kicker">Threat Intel Weekly · Latest · {{ .Params.category }}</div>
-            <h3>{{ .Title }}</h3>
-            <p>{{ .Params.excerpt }}</p>
-          </div>
-          <a class="feature-link" href="{{ .RelPermalink }}">Read the write-up →</a>
-        </article>
+      <div class="list">
+        {{ range first 5 $posts }}
+        <a class="list-card" href="{{ .RelPermalink }}">
+          <div class="meta">{{ .Params.category }} · {{ .Params.severity }} · {{ .Date.Format "Jan 2, 2006" }}</div>
+          <h3>{{ .Title }}</h3>
+          <p>{{ .Params.excerpt | truncate 180 }}</p>
+        </a>
         {{ end }}
-        <div class="feature-stack">
-          {{ range $p.publications }}
-          <article class="feature-side">
-            <div>
-              <div class="kicker">Research · {{ .publisher }} · {{ .year }}</div>
-              <h4>{{ .title }}</h4>
-              <p>{{ .summary }}</p>
-            </div>
-            <a class="feature-link" href="{{ .url }}">View research ↗</a>
-          </article>
-          {{ end }}
-        </div>
       </div>
+      <a class="more-link" href="{{ "/blog/" | relURL }}">Read all {{ len $posts }} write-ups →</a>
     </div>
   </section>
 
   <section id="experience" class="section" aria-labelledby="experience-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">03 / Experience</p>
-        <div><h2 id="experience-title">Where the work happened.</h2></div>
+        <h2 id="experience-title">Experience</h2>
+        <p>Eight years across consulting, product security and enterprise security architecture.</p>
       </div>
       <div class="timeline">
         {{ range $p.experience }}
         <article class="job">
-          <div class="job-meta">{{ .period }}{{ with .location }} · {{ . }}{{ end }}</div>
-          <h3>{{ .role }}</h3>
-          <div class="company">{{ .company }}</div>
-          {{ with .progression }}<div class="progression">{{ . }}</div>{{ end }}
-          {{ with .highlights }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+          <div class="job-meta"><span class="co">{{ .company }}</span>{{ .period }}{{ with .location }}<br>{{ . }}{{ end }}</div>
+          <div>
+            <h3>{{ .role }}</h3>
+            {{ with .progression }}<div class="progression">{{ . }}</div>{{ end }}
+            {{ with .highlights }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+          </div>
         </article>
         {{ end }}
       </div>
     </div>
   </section>
 
-  <section id="credentials" class="section" aria-labelledby="credentials-title">
+  <section id="credentials" class="section" aria-labelledby="credentials-title" style="padding-top:0">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">04 / Credentials</p>
-        <div><h2 id="credentials-title">Credentials built on practice.</h2></div>
+        <h2 id="credentials-title">Credentials</h2>
+        <p>Certifications, recognition and education built on practice.</p>
       </div>
-      <div class="cred-grid">
+      <div class="card-grid">
         {{ range $c := $p.certifications }}
-        {{ if $c.url }}<a class="cred{{ if $c.featured }} primary{{ end }}" href="{{ $c.url }}">{{ else }}<div class="cred{{ if $c.featured }} primary{{ end }}">{{ end }}
-          <b>{{ $c.title }}</b>
-          <span>{{ $c.issuer }}{{ if $c.url }} ↗{{ end }}</span>
+        {{ if $c.url }}<a class="card" href="{{ $c.url }}">{{ else }}<div class="card">{{ end }}
+          {{ if $c.featured }}<span class="badge green">Featured</span>{{ end }}
+          <h3>{{ $c.title }}</h3>
+          <span class="sub">{{ $c.issuer }}{{ if $c.url }} ↗{{ end }}</span>
         {{ if $c.url }}</a>{{ else }}</div>{{ end }}
         {{ end }}
       </div>
       <h3 class="subhead">Recognition &amp; education</h3>
-      <div class="cred-grid">
-        {{ range $p.recognition }}<div class="cred"><b>{{ .title }}</b><span>{{ .detail }}</span></div>{{ end }}
-        <div class="cred"><b>{{ $p.education.institution }}</b><span>Graduate study · {{ $p.education.period }}</span></div>
+      <div class="card-grid">
+        {{ range $p.recognition }}<div class="card"><span class="badge">Award</span><h3>{{ .title }}</h3><span class="sub">{{ .detail }}</span></div>{{ end }}
+        <div class="card"><span class="badge">Education</span><h3>{{ $p.education.institution }}</h3><span class="sub">Graduate study · {{ $p.education.period }}</span></div>
       </div>
     </div>
   </section>
 
-  <section id="beyond" class="section" aria-labelledby="beyond-title">
+  <section id="research" class="section" aria-labelledby="research-title" style="padding-top:0">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">05 / Projects &amp; interests</p>
-        <div>
-          <h2 id="beyond-title">Writing, tooling, and a wrist full of watches.</h2>
-        </div>
+        <h2 id="research-title">Research</h2>
+        <p>Peer-reviewed papers on digital forensics and internet routing.</p>
       </div>
-      <div class="personal">
-        <a class="personal-card blog" href="{{ "/blog/" | relURL }}">
-          <div>
-            <div class="kicker">Writing · Analysis</div>
-            <h3>Threat Intel Weekly</h3>
-            <p>A weekly analyst write-up on the DDoS, ransomware, vulnerability or application-security story that mattered most, with context for defenders.</p>
-          </div>
-          <div class="mini-stat">{{ len $posts }} write-ups · Read the blog →</div>
-        </a>
-        {{ with $cti }}
-        <a class="personal-card cti" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="kicker">Threat intelligence · Tool</div>
-            <h3>CTI Watch</h3>
-            <p>A Cloudflare Worker-powered threat-intelligence feed for quickly checking current CTI signals.</p>
-          </div>
-          <div class="mini-stat">Open CTI Watch ↗</div>
+      <div class="list light">
+        {{ range $p.publications }}
+        <a class="list-card" href="{{ .url }}">
+          <div class="meta">{{ .publisher }} · {{ .year }}</div>
+          <h3>{{ .title }} ↗</h3>
+          <p>{{ .summary }}</p>
         </a>
         {{ end }}
-        {{ $ws := site.Data.watches.stats }}
-        <a class="personal-card watch" href="{{ "/watches/" | relURL }}">
-          <div>
-            <div class="kicker">Personal archive</div>
-            <h3>The Wrist Archive</h3>
-            <p>A visual catalogue of vintage and modern watches, from HMT and Orient to Casio, Titan and smaller shelves.</p>
-          </div>
-          <div class="mini-stat">{{ (index $ws 0).value }} catalogued · {{ (index $ws 1).value }} brands →</div>
-        </a>
       </div>
     </div>
   </section>
 
-  <section class="cta" aria-labelledby="contact-title">
+  <section class="cta band" aria-labelledby="contact-title">
     <div class="container">
-      <div class="cta-box">
-        <div>
-          <p class="eyebrow">Let’s connect</p>
-          <h2 id="contact-title">Security should be<br>useful in practice.</h2>
-        </div>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:{{ $p.email }}">Email me →</a>
-          <a class="btn btn-secondary" href="{{ $linkedin.url }}">LinkedIn ↗</a>
-        </div>
+      <p class="eyebrow">Let’s connect</p>
+      <h2 id="contact-title">Security should be useful in practice.</h2>
+      <p style="color:#E2E8F0">Questions about DDoS, bots or application security, or just want to talk watches? My inbox is open.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:{{ $p.email }}">Email me →</a>
+        <a class="btn btn-secondary" href="{{ $linkedin.url }}">LinkedIn ↗</a>
       </div>
     </div>
   </section>

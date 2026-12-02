@@ -1,8 +1,7 @@
 {{ $p := site.Data.profile }}
 <footer class="footer">
   <div class="container">
-    <span>© {{ now.Year }} {{ $p.name }}</span>
-    <span class="mono"><a href="{{ "/blog/" | relURL }}">BLOG</a> · <a href="{{ "/watches/" | relURL }}">WATCHES</a> · <a href="{{ (index $p.links 0).url }}">LINKEDIN ↗</a></span>
-    <span class="mono">SECURITY · SYSTEMS · INTERNET</span>
+    <span>© {{ now.Year }} {{ $p.name }}. All rights reserved.</span>
+    <span><a href="{{ "/blog/" | relURL }}">Blog</a> · <a href="{{ "/watches/" | relURL }}">Watches</a> · <a href="{{ (index $p.links 0).url }}">LinkedIn ↗</a></span>
   </div>
 </footer>

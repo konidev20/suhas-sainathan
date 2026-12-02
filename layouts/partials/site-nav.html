@@ -2,14 +2,16 @@
 {{ $home := "/" | relURL }}
 <nav class="site-nav" aria-label="Primary navigation">
   <div class="container nav">
-    <a class="brand" href="{{ $home }}" aria-label="{{ $p.name }} home"><span class="mark">SS</span><span>{{ $p.name }}</span></a>
-    <div class="navlinks">
-      <a class="nav-anchor" href="{{ $home }}#expertise">Expertise</a>
-      <a class="nav-anchor" href="{{ $home }}#experience">Experience</a>
-      <a class="nav-anchor" href="{{ $home }}#credentials">Credentials</a>
-      <a href="{{ "/blog/" | relURL }}"{{ if eq .Section "blog" }} aria-current="page"{{ end }}>Blog</a>
-      <a href="{{ "/watches/" | relURL }}"{{ if eq .RelPermalink ("/watches/" | relURL) }} aria-current="page"{{ end }}>Watches</a>
+    <div class="brand">
+      <a class="mark" href="{{ $home }}" aria-label="{{ $p.name }} home">SS</a>
+      <div class="navlinks">
+        <a class="nav-anchor" href="{{ $home }}#expertise">Expertise</a>
+        <a class="nav-anchor" href="{{ $home }}#experience">Experience</a>
+        <a href="{{ "/blog/" | relURL }}"{{ if eq .Section "blog" }} aria-current="page"{{ end }}>Blog</a>
+        <a href="{{ "/watches/" | relURL }}"{{ if eq .RelPermalink ("/watches/" | relURL) }} aria-current="page"{{ end }}>Watches</a>
+      </div>
     </div>
-    <a class="navcta" href="mailto:{{ $p.email }}">CONNECT ↗</a>
+    <a class="navcta" href="mailto:{{ $p.email }}">Contact Me</a>
   </div>
 </nav>
+<script>(function(){var n=document.currentScript.previousElementSibling;function u(){n.classList.toggle('is-scrolled',window.scrollY>40)}addEventListener('scroll',u,{passive:true});u()})();</script>
