@@ -160,3 +160,34 @@ a.card:hover,.card.lift:hover{transform:translate(-3px,-3px);box-shadow:var(--sh
   .footer .container{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* CTI Watch spotlight */
+.spotlight{padding:0 0 96px}
+.spot-card{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:56px 48px 48px;border:4px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#E9D8FD,#D6BCFA);box-shadow:8px 8px 0 var(--line)}
+.spot-card>.badge{font-size:13px;padding:7px 12px;border-radius:12px 0 10px 0;top:-4px;left:-4px;border-right:3px solid var(--line);border-bottom:3px solid var(--line)}
+.spot-copy h2{font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:-.035em;font-weight:900;margin:8px 0 16px}
+.spot-copy .eyebrow{color:#553C9A}
+.spot-lede{font-size:18px;font-weight:600;color:var(--soft);margin:0 0 18px}
+.spot-list{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+.spot-list li{position:relative;padding-left:30px;font-size:15.5px;font-weight:500;color:var(--soft)}
+.spot-list li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:6px;background:var(--accent);border:2px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--text)}
+.spot-list b{color:var(--text)}
+.spot-screen{background:#0F1419;border:4px solid var(--line);border-radius:12px;overflow:hidden;color:#E2E8F0;font-family:var(--mono);transform:rotate(1.2deg);box-shadow:6px 6px 0 rgba(17,24,39,.35)}
+.spot-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#1A202C;border-bottom:1px solid #2D3748;font-size:11px;color:#A0AEC0}
+.spot-bar i{width:10px;height:10px;border-radius:50%;background:#FC8181}.spot-bar i:nth-child(2){background:#F6E05E}.spot-bar i:nth-child(3){background:#68D391}
+.spot-bar span{margin-left:8px}
+.spot-tabs{display:flex;gap:4px;padding:10px 12px 0;flex-wrap:wrap}
+.spot-tabs span{font-size:10px;padding:4px 8px;border-radius:999px;border:1px solid #2D3748;color:#A0AEC0}
+.spot-tabs .on{background:#68D391;border-color:#68D391;color:#0F1419;font-weight:600}
+.spot-body{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.spot-tile{border:1px solid #2D3748;border-radius:8px;padding:10px 12px;background:#161D26}
+.spot-tile.wide{grid-column:1/-1}
+.spot-tile small{display:block;font-size:10px;color:#718096;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.spot-tile b{font-size:15px}.spot-tile svg{width:100%;height:46px;display:block}
+.spot-tile .kev{color:#F6E05E;font-size:13px}
+.navlinks a.nav-cti{background:#D6BCFA;border:2px solid var(--line);border-radius:6px;padding:2px 8px}
+.site-nav.is-scrolled .navlinks a.nav-cti{background:#D6BCFA}
+.navlinks a.nav-cti:hover{background:#B794F4}
+@media(max-width:900px){.spot-card{grid-template-columns:1fr;padding:52px 28px 32px}.spot-screen{transform:none}}
+@media(max-width:640px){.spotlight{padding-bottom:68px}.spot-card{box-shadow:5px 5px 0 var(--line)}}
+[id]{scroll-margin-top:100px}

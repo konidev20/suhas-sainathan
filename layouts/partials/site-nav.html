@@ -7,6 +7,7 @@
       <div class="navlinks">
         <a class="nav-anchor" href="{{ $home }}#expertise">Expertise</a>
         <a class="nav-anchor" href="{{ $home }}#experience">Experience</a>
+        {{ with index (where $p.links "label" "Threat Intel") 0 }}<a class="nav-cti" href="{{ .url }}" target="_blank" rel="noopener noreferrer">CTI Watch ↗</a>{{ end }}
         <a href="{{ "/blog/" | relURL }}"{{ if eq .Section "blog" }} aria-current="page"{{ end }}>Blog</a>
         <a href="{{ "/watches/" | relURL }}"{{ if eq .RelPermalink ("/watches/" | relURL) }} aria-current="page"{{ end }}>Watches</a>
       </div>

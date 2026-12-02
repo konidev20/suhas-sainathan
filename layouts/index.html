@@ -46,6 +46,39 @@
     </div>
   </section>
 
+  {{ with $cti }}
+  <section id="cti-watch" class="spotlight" aria-labelledby="cti-title">
+    <div class="container">
+      <div class="spot-card">
+        <span class="badge green">★ Personal project</span>
+        <div class="spot-copy">
+          <p class="eyebrow">Something I built</p>
+          <h2 id="cti-title">CTI Watch</h2>
+          <p class="spot-lede">My own threat-intelligence dashboard: open-source signals, viewed through a DDoS and application-security lens, so I can triage what matters each day.</p>
+          <ul class="spot-list">
+            <li><b>Daily brief</b> with DDoS traffic, a signal snapshot and this week's CISA KEV additions</li>
+            <li><b>Geo Intel</b> globe showing claims, news and actors by country and region</li>
+            <li><b>Ransomware, Telegram, actors and IOCs</b>, mapped to MITRE ATT&amp;CK</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="{{ .url }}" target="_blank" rel="noopener noreferrer">Open CTI Watch ↗</a>
+          </div>
+        </div>
+        <div class="spot-screen" aria-hidden="true">
+          <div class="spot-bar"><i></i><i></i><i></i><span>CTI Watch · Daily brief</span></div>
+          <div class="spot-tabs"><span class="on">Brief</span><span>Geo Intel</span><span>Ransomware</span><span>Vulns</span><span>Actors</span><span>IOCs</span></div>
+          <div class="spot-body">
+            <div class="spot-tile"><small>Region</small><b>APJ</b></div>
+            <div class="spot-tile"><small>Window</small><b>7 days</b></div>
+            <div class="spot-tile wide"><small>DDoS attack flows</small><svg viewBox="0 0 200 40" preserveAspectRatio="none"><polyline points="0,32 20,28 40,30 60,18 80,24 100,10 120,20 140,14 160,26 180,8 200,16" fill="none" stroke="#68D391" stroke-width="2.5"/></svg></div>
+            <div class="spot-tile wide"><small>Critical vulnerabilities</small><b class="kev">CISA KEV · added this week</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
   {{ $latest := index $posts 0 }}
   {{ $ws := site.Data.watches.stats }}
   <section id="featured" class="section band" aria-labelledby="featured-title">
@@ -66,15 +99,15 @@
         <a class="feature purple" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
           <div class="feature-shot" aria-hidden="true">
             <div class="shot-term">
-              <span class="t-dim">$ cti-watch --latest</span><br>
-              <span class="t-hot">[CRIT]</span> botnet C2 cluster active<br>
-              <span class="t-warn">[HIGH]</span> L7 flood campaign · finance<br>
-              <span class="t-warn">[HIGH]</span> new booter infra observed<br>
-              [MED] &nbsp;CVE exploitation uptick<br>
-              <span class="t-dim">› feed refreshed · workers.dev</span>
+              <span class="t-dim">$ cti-watch brief --region APJ</span><br>
+              › daily brief <span class="t-dim">.........</span> ready<br>
+              › geo intel <span class="t-dim">...........</span> claims by country<br>
+              › ransomware <span class="t-dim">..........</span> leak-site claims<br>
+              › vulns <span class="t-dim">...............</span> <span class="t-warn">CISA KEV</span><br>
+              › actors · IOCs <span class="t-dim">.......</span> ATT&amp;CK mapped
             </div>
           </div>
-          <div class="feature-body"><h3>CTI Watch</h3><p>Live threat-intelligence feed on Cloudflare Workers</p></div>
+          <div class="feature-body"><h3>CTI Watch</h3><p>My personal threat-intelligence dashboard</p></div>
         </a>
         {{ end }}
         <a class="feature blue" href="{{ "/watches/" | relURL }}">
